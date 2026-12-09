@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de administración | Tienda en línea</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- [NICOLÁS] Área 4 - admin.html (Rama: feature/nicolas-pedidos-admin) -->
+  <nav id="navbar"></nav>
+
+  <main class="contenedor">
+    <h1>Panel de administración</h1>
+    <p id="mensaje" role="alert"></p>
+
+    <!-- [NICOLÁS] Formulario crear / editar producto -->
+    <section>
+      <h2 id="titulo-form">Nuevo producto</h2>
+      <form id="form-producto">
+        <input type="hidden" id="producto-id">
+        <label>Nombre <input type="text" id="nombre" required></label>
+        <label>Descripción <textarea id="descripcion" required></textarea></label>
+        <label>Precio <input type="number" id="precio" min="0.01" step="0.01" required></label>
+        <label>Categoría <input type="text" id="categoria" required></label>
+        <label>Stock <input type="number" id="stock" min="0" step="1" required></label>
+        <label>Foto (archivo) <input type="file" id="foto" accept="image/*"></label>
+        <label>o URL de la imagen <input type="url" id="imagen-url" placeholder="https://..."></label>
+        <button type="submit" id="btn-guardar">Guardar producto</button>
+        <button type="button" id="btn-cancelar" hidden>Cancelar edición</button>
+      </form>
+    </section>
+
+    <!-- [NICOLÁS] Tabla de productos -->
+    <section>
+      <h2>Productos</h2>
+      <div style="overflow-x:auto"><table class="tabla" id="tabla-productos"></table></div>
+    </section>
+
+    <!-- [NICOLÁS] Lista de pedidos con cambio de estado -->
+    <section>
+      <h2>Pedidos</h2>
+      <div style="overflow-x:auto"><table class="tabla" id="tabla-pedidos"></table></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
