@@ -10,7 +10,7 @@
   <!-- [NICOLÁS] Área 4 - admin.html (Rama: feature/nicolas-pedidos-admin) -->
   <nav id="navbar"></nav>
 
-  <main class="contenedor">
+  <main class="contenedor panel-admin">
     <h1>Panel de administración</h1>
     <p id="mensaje" role="alert"></p>
 
@@ -26,21 +26,23 @@
         <label>Stock <input type="number" id="stock" min="0" step="1" required></label>
         <label>Foto (archivo) <input type="file" id="foto" accept="image/*"></label>
         <label>o URL de la imagen <input type="url" id="imagen-url" placeholder="https://..."></label>
-        <button type="submit" id="btn-guardar">Guardar producto</button>
-        <button type="button" id="btn-cancelar" hidden>Cancelar edición</button>
+        <div class="fila-botones">
+          <button class="btn" type="submit" id="btn-guardar">Guardar producto</button>
+          <button class="btn btn-secundario" type="button" id="btn-cancelar" hidden>Cancelar edición</button>
+        </div>
       </form>
     </section>
 
     <!-- [NICOLÁS] Tabla de productos -->
     <section>
       <h2>Productos</h2>
-      <div style="overflow-x:auto"><table class="tabla" id="tabla-productos"></table></div>
+      <div class="tabla-envoltura"><table class="tabla" id="tabla-productos"></table></div>
     </section>
 
     <!-- [NICOLÁS] Lista de pedidos con cambio de estado -->
     <section>
       <h2>Pedidos</h2>
-      <div style="overflow-x:auto"><table class="tabla" id="tabla-pedidos"></table></div>
+      <div class="tabla-envoltura"><table class="tabla" id="tabla-pedidos"></table></div>
     </section>
   </main>
 

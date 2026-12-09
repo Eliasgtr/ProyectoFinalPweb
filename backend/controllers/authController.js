@@ -56,7 +56,11 @@ exports.login = async (req, res) => {
       return res.status(401).json({ mensaje: 'Email o contraseña incorrectos' });
     }
 
-    const token = jwt.sign({ id: usuario._id, rol: usuario.rol }, process.env.JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign(
+      { id: usuario._id, rol: usuario.rol, arranque: req.app.get('bootId') },
+      process.env.JWT_SECRET,
+      { expiresIn: '7d' }
+    );
 
     res.status(200).json({ token, usuario: datosSeguros(usuario) });
   } catch (error) {

@@ -1,5 +1,11 @@
 /* index.html: catálogo con buscador y filtro por categoría */
 (function () {
+  // La tienda pide iniciar sesión antes de mostrar el catálogo.
+  if (!getToken() || !getUsuario()) {
+    window.location.replace('login.html?redirect=index.html');
+    return;
+  }
+
   const rejilla = document.getElementById('rejilla');
   const buscador = document.getElementById('buscador');
   const selectCategoria = document.getElementById('filtro-categoria');

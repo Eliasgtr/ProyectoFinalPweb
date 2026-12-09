@@ -1,57 +1,65 @@
-// =====================================================================
-// [NICOLÁS] Área 3 - Mis Pedidos (Frontend) | js/pedidos.js
-// Rama: feature/nicolas-pedidos-admin
-// =====================================================================
+// Historial de pedidos del cliente autenticado.
 (function () {
-  // ---------- [NICOLÁS] Ruta protegida: sin sesión -> login ----------
-  if (!localStorage.getItem('token')) {
-    window.location.href = 'login.html';
+  const usuario = getUsuario();
+  if (!getToken() || !usuario) {
+    window.location.href = 'login.html?redirect=mis-pedidos.html';
+    return;
+  }
+  if (usuario.rol !== 'cliente') {
+    window.location.replace('admin.html');
     return;
   }
 
   const lista = document.getElementById('lista-pedidos');
   const mensaje = document.getElementById('mensaje');
-  const dinero = (n) => `$${Number(n).toFixed(2)}`;
 
-  // ---------- [NICOLÁS] Cargar y mostrar historial ----------
-  async function cargar() {
-    try {
-      const pedidos = await apiFetch('/pedidos/mis-pedidos');
-      lista.replaceChildren();
-      if (pedidos.length === 0) {
-        lista.textContent = 'Aún no has realizado pedidos.';
-        return;
-      }
-      pedidos.forEach((p) => lista.appendChild(tarjeta(p)));
-    } catch (error) {
-      mensaje.textContent = error.message || 'No se pudo cargar el historial';
-      mensaje.className = 'mensaje-error';
-    }
+  function mostrar(texto, esError) {
+    mensaje.textContent = texto || '';
+    mensaje.className = texto ? (esError ? 'mensaje mensaje-error' : 'mensaje mensaje-ok') : 'mensaje';
   }
 
   function tarjeta(p) {
     const art = document.createElement('article');
     art.className = 'tarjeta-pedido';
 
-    const h = document.createElement('h3');
+    const cabeza = document.createElement('div');
+    cabeza.className = 'pedido-cabeza';
+    const h = document.createElement('h2');
     h.textContent = `Pedido del ${new Date(p.fecha).toLocaleString('es-DO')}`;
-
     const estado = document.createElement('span');
     estado.className = `estado estado-${p.estado}`;
     estado.textContent = p.estado;
+    cabeza.append(h, estado);
 
     const ul = document.createElement('ul');
     p.items.forEach((it) => {
       const li = document.createElement('li');
-      li.textContent = `${it.nombre} — ${it.cantidad} x ${dinero(it.precio)} = ${dinero(it.cantidad * it.precio)}`;
+      li.textContent = `${it.nombre} — ${it.cantidad} x ${formatearPrecio(it.precio)} = ${formatearPrecio(it.cantidad * it.precio)}`;
       ul.appendChild(li);
     });
 
     const total = document.createElement('strong');
-    total.textContent = `Total: ${dinero(p.total)}`;
+    total.textContent = `Total: ${formatearPrecio(p.total)}`;
 
-    art.append(h, estado, ul, total);
+    art.append(cabeza, ul, total);
     return art;
+  }
+
+  async function cargar() {
+    try {
+      const pedidos = await api('/pedidos/mis-pedidos');
+      lista.replaceChildren();
+      if (!pedidos.length) {
+        const vacio = document.createElement('div');
+        vacio.className = 'estado-vacio';
+        vacio.textContent = 'Aún no has realizado pedidos.';
+        lista.appendChild(vacio);
+        return;
+      }
+      pedidos.forEach((p) => lista.appendChild(tarjeta(p)));
+    } catch (error) {
+      mostrar(error.message || 'No se pudo cargar el historial', true);
+    }
   }
 
   cargar();

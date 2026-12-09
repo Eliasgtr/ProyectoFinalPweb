@@ -1,25 +1,26 @@
 /* Utilidades compartidas por todas las páginas (Elías y Nicolás las usan igual).
-   Claves de localStorage acordadas: token, usuario, carrito. */
+   Sesión en sessionStorage (token, usuario): se pierde al cerrar la app, así que
+   siempre se pasa por la pantalla de iniciar sesión. Carrito en localStorage. */
 
 const NOMBRE_TIENDA = 'Mercadito';
-// Si cambias el PORT en tu .env, cámbialo aquí también.
-const API_BASE = 'http://localhost:3000';
+// El backend sirve el frontend en el mismo origen, por eso usamos rutas relativas.
+const API_BASE = '';
 
-/* ---------- Sesión ---------- */
-function getToken() { return localStorage.getItem('token'); }
+/* ---------- Sesión (sessionStorage: no sobrevive al cierre de la app) ---------- */
+function getToken() { return sessionStorage.getItem('token'); }
 
 function getUsuario() {
-  try { return JSON.parse(localStorage.getItem('usuario')); } catch (e) { return null; }
+  try { return JSON.parse(sessionStorage.getItem('usuario')); } catch (e) { return null; }
 }
 
 function guardarSesion(token, usuario) {
-  localStorage.setItem('token', token);
-  localStorage.setItem('usuario', JSON.stringify(usuario));
+  sessionStorage.setItem('token', token);
+  sessionStorage.setItem('usuario', JSON.stringify(usuario));
 }
 
 function cerrarSesion() {
-  localStorage.removeItem('token');
-  localStorage.removeItem('usuario');
+  sessionStorage.removeItem('token');
+  sessionStorage.removeItem('usuario');
 }
 
 /* ---------- Fetch centralizado ----------
