@@ -146,7 +146,7 @@
         ['pendiente', 'enviado', 'entregado'].forEach((est) => {
           const o = document.createElement('option');
           o.value = est;
-          o.textContent = est;
+          o.textContent = est.charAt(0).toUpperCase() + est.slice(1);
           o.selected = est === p.estado;
           select.appendChild(o);
         });
@@ -159,6 +159,7 @@
           } catch (err) {
             mostrar(err.message, true);
             select.value = anterior;
+            if (select._refrescarSelect) select._refrescarSelect();
           }
         });
         const detalle = p.items.map((i) => `${i.nombre} x${i.cantidad}`).join(', ');
@@ -174,6 +175,7 @@
         tbody.appendChild(tr);
       });
       tabla.appendChild(tbody);
+      tabla.querySelectorAll('select').forEach(mejorarSelect);
     } catch (e) {
       mostrar(e.message, true);
     }
