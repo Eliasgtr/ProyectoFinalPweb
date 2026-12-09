@@ -156,3 +156,106 @@ function agregarAlCarrito(producto, cantidad = 1) {
   else mostrarToast(`"${producto.nombre}" agregado al carrito`);
   return true;
 }
+
+/* ---------- Desplegable moderno (reemplaza el popup nativo del <select>) ----------
+   Convierte un <select> en un menú con estética propia. El <select> original se
+   oculta pero sigue en el DOM, así que el resto del código sigue leyendo .value
+   y escuchando el evento 'change' igual que antes. El menú se añade al <body>
+   para que no lo recorte ningún contenedor con scroll (por ejemplo, las tablas). */
+function mejorarSelect(select) {
+  if (!select || select.dataset.mejorado === 'si') return;
+  select.dataset.mejorado = 'si';
+
+  const envoltura = document.createElement('div');
+  envoltura.className = 'select-moderno';
+
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'select-boton';
+  boton.setAttribute('aria-haspopup', 'listbox');
+  boton.setAttribute('aria-expanded', 'false');
+
+  const etiqueta = document.createElement('span');
+  etiqueta.className = 'select-etiqueta';
+  boton.appendChild(etiqueta);
+
+  const menu = document.createElement('ul');
+  menu.className = 'select-menu';
+  menu.setAttribute('role', 'listbox');
+  menu.hidden = true;
+
+  envoltura.appendChild(boton);
+  select.classList.add('select-nativo');
+  select.after(envoltura);
+  document.body.appendChild(menu);
+
+  let abierto = false;
+
+  const pintarEtiqueta = () => {
+    const op = select.selectedOptions[0] || select.options[select.selectedIndex];
+    etiqueta.textContent = op ? op.textContent : '';
+  };
+
+  function pintarOpciones() {
+    menu.replaceChildren();
+    Array.from(select.options).forEach((op) => {
+      const li = document.createElement('li');
+      li.className = 'select-opcion';
+      li.setAttribute('role', 'option');
+      li.textContent = op.textContent;
+      if (op.value === select.value) li.setAttribute('aria-selected', 'true');
+      li.addEventListener('click', () => elegir(op.value));
+      menu.appendChild(li);
+    });
+  }
+
+  function posicionar() {
+    const r = boton.getBoundingClientRect();
+    menu.style.left = `${r.left}px`;
+    menu.style.width = `${r.width}px`;
+    const alto = menu.offsetHeight;
+    const cabeAbajo = r.bottom + 6 + alto <= window.innerHeight - 8;
+    menu.style.top = cabeAbajo ? `${r.bottom + 6}px` : `${Math.max(8, r.top - 6 - alto)}px`;
+  }
+
+  function abrir() {
+    pintarOpciones();
+    menu.hidden = false;
+    abierto = true;
+    envoltura.classList.add('abierto');
+    boton.setAttribute('aria-expanded', 'true');
+    posicionar();
+  }
+
+  function cerrar() {
+    if (!abierto) return;
+    abierto = false;
+    menu.hidden = true;
+    envoltura.classList.remove('abierto');
+    boton.setAttribute('aria-expanded', 'false');
+  }
+
+  function elegir(valor) {
+    select.value = valor;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    pintarEtiqueta();
+    cerrar();
+    boton.focus();
+  }
+
+  boton.addEventListener('click', (e) => { e.stopPropagation(); abierto ? cerrar() : abrir(); });
+  document.addEventListener('click', (e) => {
+    if (abierto && !menu.contains(e.target) && !envoltura.contains(e.target)) cerrar();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+  window.addEventListener('resize', cerrar);
+  window.addEventListener('scroll', cerrar, true);
+
+  select.addEventListener('change', pintarEtiqueta);
+  select._refrescarSelect = pintarEtiqueta;
+  pintarEtiqueta();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('select').forEach(mejorarSelect);
+});
