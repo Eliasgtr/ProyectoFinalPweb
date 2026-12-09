@@ -1,5 +1,11 @@
 /* producto.html: detalle de un producto */
 (function () {
+  // El detalle también requiere sesión (se llega desde el catálogo).
+  if (!getToken() || !getUsuario()) {
+    window.location.replace('login.html?redirect=index.html');
+    return;
+  }
+
   const contenedor = document.getElementById('detalle');
 
   function mostrarMensaje(texto) {

@@ -13,7 +13,15 @@ if (!MONGODB_URI || !JWT_SECRET) {
   process.exit(1);
 }
 
+const uploadsDir = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+
 const app = express();
+
+// Identificador único de este arranque del servidor. Se incluye en el token:
+// si el servidor se reinicia, los tokens anteriores dejan de ser válidos y
+// se obliga a iniciar sesión de nuevo.
+app.set('bootId', String(Date.now()));
 
 // Middlewares globales
 app.use(cors());
@@ -25,10 +33,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // Rutas de la API
 app.use('/auth', require('./routes/authRoutes'));
 app.use('/productos', require('./routes/productoRoutes'));
-// Las rutas de pedidos las agrega Nicolás; se montan solo si el archivo ya existe en la rama.
-if (fs.existsSync(path.join(__dirname, 'routes', 'pedidoRoutes.js'))) {
-  app.use('/pedidos', require('./routes/pedidoRoutes'));
-}
+app.use('/pedidos', require('./routes/pedidoRoutes'));
 
 // Frontend servido desde el mismo servidor (http://localhost:PORT)
 app.use(express.static(path.join(__dirname, '..', 'frontend')));

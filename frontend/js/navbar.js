@@ -15,13 +15,19 @@
     const esAdminUsuario = sesionActiva && usuario.rol === 'admin';
     const pagina = (location.pathname.split('/').pop() || 'index.html');
 
-    let enlaces = enlace('index.html', 'Catálogo', pagina);
+    let enlaces = '';
 
-    if (!esAdminUsuario) {
-      enlaces += `<a class="enlace" href="carrito.html"${pagina === 'carrito.html' ? ' aria-current="page"' : ''}>Carrito<span class="contador" id="contador-carrito">${totalItemsCarrito()}</span></a>`;
+    // Las páginas de la tienda solo se muestran con sesión iniciada
+    // (primero se pasa por la pantalla de iniciar sesión / crear cuenta).
+    if (sesionActiva) {
+      enlaces += enlace('index.html', 'Catálogo', pagina);
+      if (!esAdminUsuario) {
+        enlaces += `<a class="enlace" href="carrito.html"${pagina === 'carrito.html' ? ' aria-current="page"' : ''}>Carrito<span class="contador" id="contador-carrito">${totalItemsCarrito()}</span></a>`;
+        enlaces += enlace('mis-pedidos.html', 'Mis pedidos', pagina);
+      } else {
+        enlaces += enlace('admin.html', 'Panel admin', pagina);
+      }
     }
-    if (sesionActiva && !esAdminUsuario) enlaces += enlace('mis-pedidos.html', 'Mis pedidos', pagina);
-    if (esAdminUsuario) enlaces += enlace('admin.html', 'Panel admin', pagina);
 
     if (sesionActiva) {
       enlaces += `<span class="saludo">Hola, ${escapeHTML(usuario.nombre)}</span><button class="enlace" id="btn-salir" type="button">Cerrar sesión</button>`;

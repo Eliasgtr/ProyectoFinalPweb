@@ -12,6 +12,11 @@ function verificarToken(req, res, next) {
 
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
+    // El token queda atado al arranque del servidor: si el server se reinició,
+    // la sesión anterior ya no sirve y se pide iniciar sesión de nuevo.
+    if (payload.arranque !== req.app.get('bootId')) {
+      return res.status(401).json({ mensaje: 'La sesión expiró: inicia sesión de nuevo' });
+    }
     req.usuario = { id: payload.id, rol: payload.rol };
     next();
   } catch (error) {
