@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión | Mercadito</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header id="navbar"></header>
+<main class="contenedor">
+  <div class="panel-formulario">
+    <h1>Iniciar sesión</h1>
+    <div id="error" class="alerta alerta-error oculto" role="alert"></div>
+    <form id="form-login" novalidate>
+      <div class="campo">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-bloque" type="submit">Entrar</button>
+    </form>
+    <p class="pie">¿No tienes cuenta? <a href="registro.html">Crea una</a></p>
+  </div>
+</main>
+<script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

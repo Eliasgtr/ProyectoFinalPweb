@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo | Mercadito</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header id="navbar"></header>
+<main class="contenedor">
+  <div class="encabezado-pagina">
+    <h1>Catálogo</h1>
+    <p id="resumen" aria-live="polite"></p>
+  </div>
+  <div class="barra-filtros">
+    <input type="search" id="buscador" placeholder="Buscar producto por nombre" aria-label="Buscar producto por nombre" autocomplete="off">
+    <select id="filtro-categoria" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option></select>
+  </div>
+  <section class="rejilla" id="rejilla" aria-label="Productos"></section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/catalogo.js"></script>
+</body>
+</html>
