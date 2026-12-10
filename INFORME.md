@@ -59,7 +59,3 @@ Se crean al ejecutar `npm run seed` dentro de `backend`.
 4. `npm run seed`
 5. `npm run dev`
 6. Abrir `http://localhost:3000`
-
-## Nota para exportar el PDF
-
-Este archivo es el contenido del informe. Antes de subirlo a la plataforma: completen las matrículas, graben el video, peguen el enlace y exporten este documento a PDF (en Word, Google Docs o el visor de Markdown: Archivo → Imprimir → Guardar como PDF). El enunciado pide un solo PDF, no este Markdown.
