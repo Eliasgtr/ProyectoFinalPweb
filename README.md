@@ -106,5 +106,3 @@ frontend/
   index.html
   ...
 ```
-
-El `.zip` de entrega no debe incluir `node_modules` ni `.env`.
