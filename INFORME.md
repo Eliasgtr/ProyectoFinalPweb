@@ -13,9 +13,8 @@ Proyecto final
 | Nombre | Matrícula | Área |
 | --- | --- | --- |
 | Elías Ruiz | (2025-1059) | Autenticación, usuarios, productos y catálogo |
-| Nicolás Alexander Payero Rosa | (2025-1059) | Carrito, pedidos, panel de administración y datos de prueba |
+| Nicolás Alexander Payero Rosa | (2025-1151) | Carrito, pedidos, panel de administración y datos de prueba |
 
-El trabajo lo realizaron estas dos personas. No hubo otros integrantes en el repositorio.
 
 **Repositorio:** https://github.com/Eliasgtr/ProyectoFinalPweb
 
