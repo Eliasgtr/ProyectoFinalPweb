@@ -22,7 +22,9 @@
     if (sesionActiva) {
       enlaces += enlace('index.html', 'Catálogo', pagina);
       if (!esAdminUsuario) {
-        enlaces += `<a class="enlace" href="carrito.html"${pagina === 'carrito.html' ? ' aria-current="page"' : ''}>Carrito<span class="contador" id="contador-carrito">${totalItemsCarrito()}</span></a>`;
+        enlaces += `<a class="enlace enlace-carrito" href="carrito.html"${pagina === 'carrito.html' ? ' aria-current="page"' : ''} aria-label="Carrito" title="Carrito">` +
+          `<svg class="icono-carrito" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h2.3l2.3 11.6a1.7 1.7 0 0 0 1.7 1.3h8.5a1.7 1.7 0 0 0 1.7-1.4L21 7.5H6"/></svg>` +
+          `<span class="contador" id="contador-carrito">${totalItemsCarrito()}</span></a>`;
         enlaces += enlace('mis-pedidos.html', 'Mis pedidos', pagina);
       } else {
         enlaces += enlace('admin.html', 'Panel admin', pagina);

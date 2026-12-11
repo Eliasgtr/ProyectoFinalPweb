@@ -10,6 +10,8 @@
   const buscador = document.getElementById('buscador');
   const selectCategoria = document.getElementById('filtro-categoria');
   const contador = document.getElementById('resumen');
+  // Un administrador no compra: sus tarjetas muestran "Editar producto".
+  const esAdmin = getUsuario().rol === 'admin';
 
   let productos = [];
   let categoriasListas = false;
@@ -24,6 +26,11 @@
 
   function tarjeta(p) {
     const enlace = `producto.html?id=${encodeURIComponent(p._id)}`;
+    const accion = esAdmin
+      ? `<a class="btn btn-secundario btn-bloque" href="admin.html?editar=${encodeURIComponent(p._id)}">Editar producto</a>`
+      : `<button class="btn btn-bloque" type="button" data-agregar="${escapeHTML(p._id)}" ${p.stock <= 0 ? 'disabled' : ''}>
+            ${p.stock <= 0 ? 'Agotado' : 'Agregar al carrito'}
+          </button>`;
     return `
       <article class="tarjeta">
         <a class="tarjeta-img" href="${enlace}" tabindex="-1" aria-hidden="true">
@@ -36,9 +43,7 @@
             <strong class="precio">${formatearPrecio(p.precio)}</strong>
             ${etiquetaStock(p.stock)}
           </div>
-          <button class="btn btn-bloque" type="button" data-agregar="${escapeHTML(p._id)}" ${p.stock <= 0 ? 'disabled' : ''}>
-            ${p.stock <= 0 ? 'Agotado' : 'Agregar al carrito'}
-          </button>
+          ${accion}
         </div>
       </article>`;
   }

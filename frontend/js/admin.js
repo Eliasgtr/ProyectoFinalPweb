@@ -181,6 +181,13 @@
     }
   }
 
-  cargarProductos();
+  // Si se llega desde "Editar producto" (?editar=<id>), ese producto se abre en el formulario.
+  cargarProductos().then(() => {
+    const id = new URLSearchParams(location.search).get('editar');
+    if (!id) return;
+    const producto = productos.find((p) => p._id === id);
+    if (producto) editar(producto);
+    else mostrar('No se encontró el producto que querías editar.', true);
+  });
   cargarPedidos();
 })();
